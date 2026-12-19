@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LenderLab | High Yield Savings Account Deposit Service Provider</title>
-<meta name="description" content="LenderLab is a High Yield Savings Account Deposit Service Provider that puts client dollars to work in a very low risk high yield savings account strategy. 7% targeted yield: 0.5% distributed monthly plus a 1% annual loyalty bonus. Redemptions within 3 business days.">
+<title>LenderLab | Yield and Compliance Engine for Blockchain and Hedge Funds</title>
+<meta name="description" content="LenderLab is a yield and compliance engine for blockchain and hedge funds. Through LenderLab, clients open an account with a participating hedge fund and put idle dollars to work in high yield savings account strategies. LenderLab does not provide banking services.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjciIGhlaWdodD0iODEiIHZpZXdCb3g9IjAgMCA2NyA4MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTAgMzguNTM0NEwzOC41MzQ0IDBMNDUuNTMzNCA3LjEwOTU4TDE0LjQyNTEgMzguNTM4MkwzMi40Mzk0IDU2LjU3MTVMMTcuNjQwNSA1Ni4yMjA2TDAgMzguNTM0NFoiIGZpbGw9IiM1MEQ4OTAiLz4KPHBhdGggZD0iTTY2LjY2OCA0Mi40NjI5TDI4LjEzMzYgODAuOTk3M0wyMS4xMzA5IDczLjg4NzdMNTIuMjQyOSA0Mi40NTkxTDM0LjIyODcgMjQuNDI1OEw0OS4wMjc2IDI0Ljc3NjdMNjYuNjY4IDQyLjQ2MjlaIiBmaWxsPSIjNTBEODkwIi8+Cjwvc3ZnPgo=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -235,9 +235,42 @@ footer .legal{max-width:var(--max);margin:34px auto 0;padding:26px 5vw 0;border-
   .compare .us::before{content:"LenderLab: ";color:var(--green);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
   .compare .them::before{content:"Typical hedge fund: ";font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 }
+
+/* entry disclaimer */
+#gate{position:fixed;inset:0;z-index:500;background:rgba(18,18,25,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate[hidden]{display:none}
+#gate .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:36px 34px;box-shadow:0 30px 80px rgba(18,18,25,.25)}
+#gate h2{font-size:1.6rem;margin-bottom:14px}
+#gate ul{margin:14px 0 18px 18px;color:var(--muted);font-size:.95rem}
+#gate li{margin-bottom:8px}
+#gate p{color:var(--muted);font-size:.92rem}
+#gate .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+body.gated{overflow:hidden}
 </style>
 </head>
-<body>
+<body class="gated">
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="box">
+    <div class="eyebrow">Important notice</div>
+    <h2 id="gateTitle">Please read before continuing.</h2>
+    <p>By entering this site, you acknowledge that:</p>
+    <ul>
+      <li>LenderLab LLC is not a bank and does not provide banking services.</li>
+      <li>LenderLab LLC is not a virtual asset service provider.</li>
+      <li>LenderLab does not accept bank deposits, and accounts are not FDIC insured or insured by any government agency.</li>
+      <li>Nothing on this site is an offer to sell, or a solicitation of an offer to buy, any securities or other financial products, or investment, legal or tax advice.</li>
+      <li>Accounts are opened with participating hedge funds, which set their own eligibility, distribution and redemption terms.</li>
+      <li>Targeted yields are not guaranteed, and accounts may lose value.</li>
+      <li>This site is for informational purposes only and may not be available to persons in every jurisdiction.</li>
+    </ul>
+    <div class="acts">
+      <button class="btn btn-solid" id="gateOk" type="button">I understand and agree</button>
+      <button class="btn btn-ghost" id="gateNo" type="button">Leave site</button>
+    </div>
+  </div>
+</div>
+
 
 <div id="prog"></div>
 
@@ -247,10 +280,9 @@ footer .legal{max-width:var(--max);margin:34px auto 0;padding:26px 5vw 0;border-
     <button class="burger" onclick="document.getElementById('navlinks').classList.toggle('open')">MENU</button>
     <ul id="navlinks">
       <li><a href="#how">How It Works</a></li>
-      <li><a href="#different">Why Different</a></li>
+      <li><a href="#why">Why LenderLab</a></li>
       <li><a href="#serve">Who We Serve</a></li>
       <li><a href="#principles">Principles</a></li>
-      <li><a href="#foundation">Foundation</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a class="cta" href="#contact">Get Started</a></li>
     </ul>
@@ -262,17 +294,12 @@ footer .legal{max-width:var(--max);margin:34px auto 0;padding:26px 5vw 0;border-
   <div class="hero-grid"></div>
   <div class="inner">
     <div>
-      <div class="eyebrow">High Yield Savings Account Deposit Service Provider</div>
-      <h1>Put Idle Dollars<br><span class="g">To Work</span>. Monthly.</h1>
-      <p class="sub">LenderLab is a High Yield Savings Account Deposit Service Provider. Client deposits are placed in very low risk high yield savings account strategies. Our targeted yield is 7% annually: 0.50% distributed monthly, plus an extra 1% annually on accumulated deposits, with settlement in 24 to 72 hours.</p>
+      <div class="eyebrow">Yield and Compliance Engine for Blockchain and Hedge Funds</div>
+      <h1>Put Idle Dollars<br><span class="g">To Work</span>.</h1>
+      <p class="sub">LenderLab is a yield and compliance engine for blockchain and hedge funds. Through LenderLab, you can open an account with a participating hedge fund and put idle dollars to work in high yield savings account strategies.</p>
       <div class="btn-row">
         <a class="btn btn-solid" href="#contact">Get Started <span class="ar">→</span></a>
         <a class="btn btn-ghost" href="#how">How It Works</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hstat"><div class="hv">Monthly</div><div class="hl">Distributions</div></div>
-        <div class="hstat"><div class="hv">24<span>&nbsp;to&nbsp;</span>72<span>&nbsp;hrs</span></div><div class="hl">Settlement period</div></div>
-        <div class="hstat"><div class="hv">7<span>%</span></div><div class="hl">Targeted yield, 0.5% monthly</div></div>
       </div>
     </div>
     <div class="coin-stage">
@@ -286,19 +313,18 @@ footer .legal{max-width:var(--max);margin:34px auto 0;padding:26px 5vw 0;border-
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="ticker">
-    <span><b>Monthly:</b> 0.5% distributed every month, 7% targeted annually <i>/</i></span>
-    <span><b>Fully liquid:</b> no lockups, redemptions within 3 business days <i>/</i></span>
-    <span><b>Very low risk:</b> a conservative high yield savings account strategy <i>/</i></span>
+    <span><b>Engine:</b> a yield and compliance engine for blockchain and hedge funds <i>/</i></span>
+    <span><b>Strategy:</b> high yield savings account strategies <i>/</i></span>
     <span><b>Compliance built in:</b> KYC identity verification at onboarding <i>/</i></span>
-    <span><b>Loyalty bonus:</b> an additional 1% annually for funds held 12 months or longer <i>/</i></span>
-    <span><b>Built for:</b> funds, family offices, companies, platforms, and individuals <i>/</i></span>
+    <span><b>Transparent:</b> statements and reporting you can verify <i>/</i></span>
+    <span><b>Not a bank:</b> LenderLab does not provide banking services <i>/</i></span>
   </div>
 </div>
 
 <section class="statement">
   <div class="wrap">
     <h2 class="reveal">Idle dollars are<br>a <em>cost</em>.</h2>
-    <p class="lead reveal d1">Cash sitting in an operating account earns little and waits on no one. A high yield savings account service should do the opposite: put dollars to work in very low risk high yield savings account strategies, unencumbered. Then distribute what they earn every month, and return the deposit within 3 business days when asked. Always pegged dollar for dollar.</p>
+    <p class="lead reveal d1">Cash sitting in an operating account earns little and waits on no one. LenderLab gives hedge funds the engine to do the opposite: put those dollars to work in high yield savings account strategies, with compliance and reporting built in from the start.</p>
   </div>
 </section>
 
@@ -306,47 +332,37 @@ footer .legal{max-width:var(--max);margin:34px auto 0;padding:26px 5vw 0;border-
   <div class="wrap">
     <div class="sec-head"><span class="sec-num">01</span><span class="sec-name">How It Works</span></div>
     <h2 class="reveal">Deposit. Earn. Redeem.</h2>
-    <p class="lead reveal d1" style="margin-top:20px">One account, a conservative strategy, and a standing redemption right.</p>
+    <p class="lead reveal d1" style="margin-top:20px">Put idle dollars to work through a participating hedge fund.</p>
     <div class="steps reveal d2">
       <div class="step">
         <div class="n">01 / DEPOSIT</div>
-        <h3>Open an account with your Exchange. Fund it in dollars.</h3>
-        <p>Open a deposit account with a participating Exchange and complete its onboarding, including KYC identity verification. Your deposit is placed in very low risk high yield savings account strategies managed by LenderLab LLC.</p>
+        <h3>Open an account with a participating hedge fund.</h3>
+        <p>Through LenderLab, open an account with a participating hedge fund and complete its onboarding, including KYC identity verification. Your dollars are placed in high yield savings account strategies through LenderLab.</p>
       </div>
       <div class="step">
         <div class="n">02 / EARN</div>
-        <h3>7% targeted yield, 0.5% paid monthly.</h3>
-        <p>Unlike traditional fund structures that hold earnings for quarterly or annual cycles, LenderLab distributes 0.5% to your account every month as the targeted yield for your account. Funds held 12 months or longer earn an additional 1% annually, for a 7% total targeted yield.</p>
+        <h3>High yield earnings.</h3>
+        <p>Your dollars earn high yield earnings from the strategy. Your hedge fund distributes earnings to you on its own schedule and terms. Yields are targeted, not guaranteed.</p>
       </div>
       <div class="step">
         <div class="n">03 / REDEEM</div>
-        <h3>Your dollars back within 3 business days.</h3>
-        <p>Submit a redemption request to settle your deposit at any time. Funds are returned to your account within 3 business days, with no lockups and no waiting for a quarterly window. Always unencumbered.</p>
+        <h3>Redeem through your hedge fund.</h3>
+        <p>Redemptions are handled by your hedge fund under the terms of your account with it. LenderLab supports the hedge fund with the reporting and records behind every account.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="different">
+<section id="why">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">02</span><span class="sec-name">Why Different</span></div>
-    <h2 class="reveal">Not your typical<br>hedge fund.</h2>
-    <p class="lead reveal d1" style="margin-top:20px">Our hedge fund services are unmatched. For hedge funds, our targeted yield is 10% through our broker dealer, with full liquidity, full transparency, and a loyalty bonus for staying instead of a penalty for leaving.</p>
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-name">Why LenderLab</span></div>
+    <h2 class="reveal">The engine behind<br>the hedge fund.</h2>
+    <p class="lead reveal d1" style="margin-top:20px">LenderLab is the engine. The hedge fund is the customer. We provide the yield strategy, the compliance program and the reporting, so the hedge fund can focus on its investors.</p>
     <div class="grid6 grid4">
-      <div class="card reveal"><h4>Full liquidity</h4><div class="big">No lockups. Ever.</div><p>Your capital is never encumbered. Submit a redemption request at any time and receive your funds within 3 business days.</p></div>
-      <div class="card reveal d1"><h4>Full transparency</h4><div class="big">See where it sits.</div><p>Deposits are held in high yield savings account strategies, with monthly statements and reporting you can verify rather than a periodic letter.</p></div>
-      <div class="card reveal d2"><h4>Loyalty bonus</h4><div class="big">An extra 1% for staying.</div><p>Funds held 12 months or longer earn an additional 1% annually on top of the 6% distributed monthly (0.5% a month), for a 7% targeted yield. A reward for commitment, never a lockup.</p></div>
-      <div class="card reveal d3"><h4>Targeted yield</h4><div class="big">7%. Very low risk.</div><p>A 7% targeted yield to depositors, from a very low risk high yield savings account based strategy, distributed monthly rather than held back.</p></div>
-    </div>
-    <div class="compare reveal d3" aria-label="LenderLab compared with typical hedge funds">
-      <div class="crow"><div></div><div class="us">LenderLab</div><div>Typical hedge fund</div></div>
-      <div class="crow"><div class="k">Your capital</div><div class="us">Fully liquid, never encumbered</div><div class="them">Encumbered by lockup terms</div></div>
-      <div class="crow"><div class="k">Redemption</div><div class="us">Within 3 business days</div><div class="them">Quarterly windows with notice periods and lockups</div></div>
-      <div class="crow"><div class="k">Distributions</div><div class="us">Every month</div><div class="them">Quarterly or annually, if at all</div></div>
-      <div class="crow"><div class="k">Transparency</div><div class="us">Full, with monthly statements</div><div class="them">Limited, periodic letters</div></div>
-      <div class="crow"><div class="k">Targeted yield</div><div class="us">7%: 0.5% monthly plus the 1% loyalty bonus</div><div class="them">Varies, often net of layered fees</div></div>
-      <div class="crow"><div class="k">Underlying strategy</div><div class="us">High yield savings account</div><div class="them">Varies, often leveraged or illiquid</div></div>
-      <div class="crow"><div class="k">Risk profile</div><div class="us">Very low</div><div class="them">Moderate to high</div></div>
+      <div class="card reveal"><h4>Yield engine</h4><div class="big">High yield strategies.</div><p>Capital is placed in high yield savings account strategies, selected for capital preservation and consistent earnings.</p></div>
+      <div class="card reveal d1"><h4>Compliance engine</h4><div class="big">Built in, not bolted on.</div><p>KYC identity verification, onboarding and recordkeeping are designed in from the start.</p></div>
+      <div class="card reveal d2"><h4>Full transparency</h4><div class="big">See where it sits.</div><p>Statements and reporting the hedge fund can verify, rather than a periodic letter.</p></div>
+      <div class="card reveal d3"><h4>Not a bank</h4><div class="big">A clear role.</div><p>LenderLab does not provide banking services, accept bank deposits or offer FDIC insured accounts.</p></div>
     </div>
   </div>
 </section>
@@ -354,13 +370,23 @@ footer .legal{max-width:var(--max);margin:34px auto 0;padding:26px 5vw 0;border-
 <section id="serve">
   <div class="wrap">
     <div class="sec-head"><span class="sec-num">03</span><span class="sec-name">Who We Serve</span></div>
-    <h2 class="reveal">Built for anyone holding dollars<br>that should be working.</h2>
+    <h2 class="reveal">Five core groups.<br>Starting with hedge funds.</h2>
     <div class="grid5">
-      <div class="card reveal"><span class="idx">01</span><h4>Hedge Funds</h4><div class="big">Uncommitted capital, earning.</div><p>Keep dry powder productive between positions without giving up access. Monthly distributions and redemption within 3 business days, so capital is ready when the trade is.</p></div>
-      <div class="card reveal d1"><span class="idx">02</span><h4>Family Offices</h4><div class="big">Conservative, liquid, reported.</div><p>A high yield savings allocation designed for capital preservation with regular income, clear statements, and the flexibility to move when priorities change.</p></div>
-      <div class="card reveal d2"><span class="idx">03</span><h4>Companies</h4><div class="big">Operating cash that earns.</div><p>Park working capital and reserves in a high yield savings account deposit strategy, receive distributions monthly, and redeem within 3 business days to meet payroll, vendors, or opportunity.</p></div>
-      <div class="card reveal"><span class="idx">04</span><h4>Blockchain Platforms</h4><div class="big">Yield on U.S. dollar reserves.</div><p>Platforms holding U.S. dollars can put those reserves to work in a very low risk high yield savings account strategy with monthly distributions, all through a compliant, onboarded relationship.</p></div>
-      <div class="card reveal d1"><span class="idx">05</span><h4>Individuals</h4><div class="big">A high yield savings account service for your own dollars.</div><p>Access the same strategy, monthly distributions, and redemption terms that institutions receive, with onboarding built for eligible individual depositors.</p></div>
+      <div class="card reveal"><span class="idx">01</span><h4>Hedge Funds</h4><div class="big">Our current focus.</div><p>A yield and compliance engine for hedge funds and the investors they serve.</p></div>
+      <div class="card reveal d1"><span class="idx">02</span><h4>Individuals</h4><div class="big">Your own dollars, working.</div><p>Eligible individuals can participate through a participating hedge fund.</p></div>
+      <div class="card reveal d2"><span class="idx">03</span><h4>Corporations</h4><div class="big">Operating cash that earns.</div><p>Working capital and reserves put to work instead of sitting idle.</p></div>
+      <div class="card reveal"><span class="idx">04</span><h4>Exchanges</h4><div class="big">Reserves put to work.</div><p>Infrastructure for exchanges that hold dollar reserves.</p></div>
+      <div class="card reveal d1"><span class="idx">05</span><h4>Blockchain Systems</h4><div class="big">A compliant connection.</div><p>Yield and compliance infrastructure for blockchain platforms and networks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="next" style="padding-top:0">
+  <div class="wrap">
+    <div class="card reveal" style="padding:40px 36px">
+      <h4>Phase 2</h4>
+      <div class="big">A future digital yield program.</div>
+      <p>A later phase will extend the LenderLab engine to exchanges and blockchain systems through a digital yield program. Details will be shared when it is ready.</p>
     </div>
   </div>
 </section>
@@ -370,53 +396,29 @@ footer .legal{max-width:var(--max);margin:34px auto 0;padding:26px 5vw 0;border-
     <div class="sec-head"><span class="sec-num">04</span><span class="sec-name">Principles</span></div>
     <h2 class="reveal">Built like savings.<br>Not like speculation.</h2>
     <div class="grid6">
-      <div class="card reveal"><h4>Very low risk</h4><p>The underlying strategy is built on high yield savings accounts, among the most liquid and widely held instruments in the world, for a very low risk profile.</p></div>
-      <div class="card reveal d1"><h4>Monthly distributions</h4><p>6% is distributed to your account monthly, with an additional 1% annually, rather than held back for quarterly or annual cycles.</p></div>
-      <div class="card reveal d2"><h4>Liquidity in days</h4><p>Redemptions settle within 3 business days. No lockups, no gates, no waiting for a window to open.</p></div>
-      <div class="card reveal"><h4>Compliance built in</h4><p>KYC identity verification at onboarding, designed in from the start rather than bolted on after, with reporting built to institutional standards.</p></div>
-      <div class="card reveal d1"><h4>Transparent reporting</h4><p>Statements and distribution records you can verify, so trust rests on what you can check rather than what you are told.</p></div>
-      <div class="card reveal d2"><h4>Institutional discipline</h4><p>Operated with the controls, custody relationships, and reporting standards that institutional depositors expect.</p></div>
+      <div class="card reveal"><h4>Conservative strategy</h4><p>The underlying strategy is built on high yield savings accounts, with capital preservation as its first priority.</p></div>
+      <div class="card reveal d1"><h4>Compliance first</h4><p>KYC identity verification at onboarding and reporting built to institutional standards.</p></div>
+      <div class="card reveal d2"><h4>Transparent reporting</h4><p>Statements and records you can verify, so trust rests on what you can check rather than what you are told.</p></div>
+      <div class="card reveal"><h4>Unencumbered capital</h4><p>Program capital is held free of liens or pledges, subject to the program's agreements.</p></div>
+      <div class="card reveal d1"><h4>Clear roles</h4><p>LenderLab is the engine; the hedge fund manages its own investors, distributions and redemptions.</p></div>
+      <div class="card reveal d2"><h4>Institutional discipline</h4><p>Operated with the controls, custody relationships and reporting standards institutions expect.</p></div>
     </div>
-</div>
   </div>
 </section>
 
-<div class="found" id="foundation">
-  <section>
-    <div class="wrap inner">
-      <div class="sym reveal"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjciIGhlaWdodD0iODEiIHZpZXdCb3g9IjAgMCA2NyA4MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTAgMzguNTM0NEwzOC41MzQ0IDBMNDUuNTMzNCA3LjEwOTU4TDE0LjQyNTEgMzguNTM4MkwzMi40Mzk0IDU2LjU3MTVMMTcuNjQwNSA1Ni4yMjA2TDAgMzguNTM0NFoiIGZpbGw9IiM1MEQ4OTAiLz4KPHBhdGggZD0iTTY2LjY2OCA0Mi40NjI5TDI4LjEzMzYgODAuOTk3M0wyMS4xMzA5IDczLjg4NzdMNTIuMjQyOSA0Mi40NTkxTDM0LjIyODcgMjQuNDI1OEw0OS4wMjc2IDI0Ljc3NjdMNjYuNjY4IDQyLjQ2MjlaIiBmaWxsPSIjNTBEODkwIi8+Cjwvc3ZnPgo=" alt=""></div>
-      <div>
-        <div class="sec-head"><span class="sec-num">05</span><span class="sec-name">The Foundation</span></div>
-        <h2 class="reveal">A High Yield Savings Account Deposit Service Provider is only as strong as what stands behind it.</h2>
-        <p class="lead reveal d1" style="margin-top:22px">Trust at scale cannot rest on a single company's word. Ours stands on a high yield international savings account, monthly distributions you can see, redemption terms measured in business days, and reporting anyone can verify.</p>
-        <div class="chips reveal d2">
-          <span class="chip">Very low risk</span>
-          <span class="chip">High yield savings account strategy</span>
-          <span class="chip">Monthly distributions</span>
-          <span class="chip">Redemption within 3 business days</span>
-          <span class="chip">KYC at onboarding</span>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
 <section id="faq">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">06</span><span class="sec-name">FAQ</span></div>
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-name">FAQ</span></div>
     <h2 class="reveal">Questions, answered.</h2>
     <div class="faq reveal d1">
-      <details><summary>What is LenderLab?</summary><p>LenderLab is a High Yield Savings Account Deposit Service Provider. We place client deposits in a very low risk high yield savings account strategy, distribute 0.5% monthly toward a 7% targeted annual yield, and return deposits on request within 3 business days.</p></details>
-      <details><summary>What is a High Yield Savings Account Deposit Service Provider?</summary><p>A provider that manages dollars you are not using right now so they earn instead of sitting idle, while keeping them available when you need them. Think of it as a professionally managed home for cash between uses.</p></details>
-      <details><summary>How risky is this?</summary><p>The strategy is built on high yield savings accounts and is designed to be very low risk, with capital preservation and liquidity as its first priorities. As with any strategy, yields are targeted rather than guaranteed and full risk disclosures are provided during onboarding.</p></details>
-      <details><summary>How is yield generated?</summary><p>Deposits are placed in a strategy built on high yield savings accounts. The income the strategy earns is what funds monthly distributions. Yields are targeted, not guaranteed, and will move with market rates.</p></details>
-      <details><summary>How is this different from a typical hedge fund?</summary><p>Most hedge funds encumber your capital with lockup terms and limited reporting. LenderLab gives depositors full liquidity, with redemptions within 3 business days, and full transparency through monthly statements. We target a 7% yield to depositors, 0.5% monthly plus the 1% loyalty bonus, from a very low risk high yield savings account based strategy.</p></details>
-      <details><summary>How often are distributions paid?</summary><p>Every month. Unlike traditional fund structures that hold earnings for quarterly or annual cycles, LenderLab distributes 0.5% to your account monthly, toward a 7% targeted annual yield.</p></details>
-      <details><summary>How does the loyalty bonus work?</summary><p>Funds that remain with LenderLab for 12 months or longer earn an additional 1% annually on top of the 6% distributed monthly, for a 7% targeted yield. There is no lockup: the bonus rewards staying, it never restricts leaving.</p></details>
-      <details><summary>How do I withdraw?</summary><p>Submit a redemption request at any time. Funds are returned to your account within 3 business days, and often sooner. There are no lockups and no quarterly redemption windows.</p></details>
-      <details><summary>How is compliance handled?</summary><p>Compliance is part of how the service is built, not an afterthought. Every depositor completes KYC identity verification as part of a straightforward onboarding process before funding an account.</p></details>
-      <details><summary>Who is this built for?</summary><p>Hedge funds, family offices, companies, blockchain platforms holding U.S. dollars, and eligible individuals. If you hold dollars that should be working, this is built for you.</p></details>
-      <details><summary>Is my deposit guaranteed?</summary><p>No. Targeted yields are not guaranteed, and deposits are not bank deposits and are not FDIC insured. Full terms, eligibility requirements, and risk disclosures are provided during onboarding.</p></details>
+      <details><summary>What is LenderLab?</summary><p>LenderLab LLC is a yield and compliance engine for blockchain and hedge funds. Through LenderLab, clients open an account with a participating hedge fund, and their dollars are placed in high yield savings account strategies.</p></details>
+      <details><summary>Is LenderLab a bank?</summary><p>No. LenderLab does not provide banking services, does not accept bank deposits and does not offer FDIC insured accounts.</p></details>
+      <details><summary>How do I participate?</summary><p>Open an account with a participating hedge fund through LenderLab and complete its onboarding, including KYC identity verification.</p></details>
+      <details><summary>How is yield generated?</summary><p>Capital is placed in high yield savings account strategies. Yields are targeted, not guaranteed, and move with market conditions.</p></details>
+      <details><summary>How are earnings paid?</summary><p>Your hedge fund distributes earnings to you on its own schedule and terms.</p></details>
+      <details><summary>How do I withdraw?</summary><p>Redemptions are handled by your hedge fund under the terms of your account with it.</p></details>
+      <details><summary>Who is this built for?</summary><p>Five core groups: hedge funds, individuals, corporations, exchanges and blockchain systems. Our current focus is hedge funds.</p></details>
+      <details><summary>Is my account guaranteed or insured?</summary><p>No. Targeted yields are not guaranteed, and accounts are not bank deposits and are not FDIC insured. Full terms, eligibility requirements and risk disclosures are provided by the participating hedge fund during onboarding.</p></details>
     </div>
   </div>
 </section>
@@ -424,12 +426,12 @@ footer .legal{max-width:var(--max);margin:34px auto 0;padding:26px 5vw 0;border-
 <section class="final" id="contact">
   <div class="wrap">
     <h2 class="reveal">Put your dollars to work.</h2>
-    <p class="lead reveal d1">Tell us about your high yield savings needs, and we will be in touch.</p>
+    <p class="lead reveal d1">Tell us about your hedge fund or your idle dollars, and we will be in touch.</p>
     <form id="contactForm" class="reveal d2">
       <input type="email" id="cEmail" placeholder="Work email" required>
       <button class="btn btn-solid" type="submit">Get in touch <span class="ar">→</span></button>
     </form>
-    <div class="note reveal d3">LENDERLAB LLC · HIGH YIELD SAVINGS ACCOUNT DEPOSIT SERVICE PROVIDER</div>
+    <div class="note reveal d3">LENDERLAB LLC · YIELD AND COMPLIANCE ENGINE</div>
   </div>
 </section>
 
@@ -438,18 +440,26 @@ footer .legal{max-width:var(--max);margin:34px auto 0;padding:26px 5vw 0;border-
     <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDE0IiBoZWlnaHQ9IjgxIiB2aWV3Qm94PSIwIDAgNDE0IDgxIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMTEyLjcyNiA2MC43NDE1SDgyLjExMzNWMjAuMjY5NUg5My42MTI5VjQ5Ljg5NzlIMTEyLjcyNlY2MC43NDE1WiIgZmlsbD0iIzEyMTIxOSIvPgo8cGF0aCBkPSJNMTQ3LjMzIDYwLjc0MTVIMTE3LjE1NlYyMC4yNjk1SDE0Ny40NDFWMzAuNzg1MUgxMjguNjU2VjM1LjI3NDRIMTQ2LjAxOFY0NS43MzY2SDEyOC42NTZWNTAuMjI1OUgxNDcuMzQ1TDE0Ny4zMyA2MC43NDE1WiIgZmlsbD0iIzEyMTIxOSIvPgo8cGF0aCBkPSJNMTc5Ljc1NyA0MC41MzQxVjIwLjI2OTVIMTkwLjkyOFY2MC43NDE1SDE4MS45OTlMMTY1LjA3NiA0MC43NTE1VjYwLjc0MTVIMTUzLjkwOFYyMC4yNjk1SDE2Mi40NDhMMTc5Ljc1NyA0MC41MzQxWiIgZmlsbD0iIzEyMTIxOSIvPgo8cGF0aCBkPSJNMjE1LjExOSA2MC43NDE1SDE5OC4zNzVWMjAuMjY5NUgyMTUuMjQ1QzIyMS43MzkgMjAuMjY5NSAyMjYuNzU5IDIyLjA3NzQgMjMwLjMwMyAyNS42OTMzQzIzMy45MTEgMjkuMzA0IDIzNS43MTYgMzQuMjUwOSAyMzUuNzE2IDQwLjUzNDFDMjM1LjcxNiA0Ni43NzY2IDIzMy44OSA1MS43MDU4IDIzMC4yMzggNTUuMzIxNkMyMjYuNTg3IDU4LjkzNzQgMjIxLjU0NyA2MC43NDQgMjE1LjExOSA2MC43NDE1Wk0yMDkuNzc5IDMxLjIyMzhWNDkuNzg3M0gyMTUuNjk1QzIxOC4zNTcgNDkuNzg3MyAyMjAuMzgzIDQ4Ljg3NDQgMjIxLjc3MSA0Ny4wNDg3QzIyMy4yMTUgNDUuMTY5MiAyMjMuOTY5IDQyLjg1MDIgMjIzLjkwNyA0MC40ODA3QzIyMy45NzQgMzguMTIwMyAyMjMuMjE1IDM1LjgxMDYgMjIxLjc2IDMzLjk1MDlDMjIwLjM3MSAzMi4xMjI2IDIxOC4zNDYgMzEuMjA5OCAyMTUuNjg0IDMxLjIxMjNMMjA5Ljc3OSAzMS4yMjM4WiIgZmlsbD0iIzEyMTIxOSIvPgo8cGF0aCBkPSJNMjcxLjU0MyA2MC43NDE1SDI0MS4zNjVWMjAuMjY5NUgyNzEuNjVWMzAuNzg1MUgyNTIuODhWMzUuMjc0NEgyNzAuMjM4VjQ1LjczNjZIMjUyLjg4VjUwLjIyNTlIMjcxLjU2OUwyNzEuNTQzIDYwLjc0MTVaIiBmaWxsPSIjMTIxMjE5Ii8+CjxwYXRoIGQ9Ik0zMTIuMzg1IDYwLjc0MTVIMjk5LjQxN0wyOTMuMDEgNDguMDlIMjg5LjUwMVY2MC43NDE1SDI3OC4xMTlWMjAuMjY5NUgyOTUuNzUyQzMwMC44MzggMjAuMjY5NSAzMDQuNjUyIDIxLjU0MDkgMzA3LjE5NCAyNC4wODM3QzMwOS43ODYgMjYuNjc3MyAzMTEuMDgxIDI5Ljk4MjkgMzExLjA4MSAzNC4wMDA1QzMxMS4xMTggMzYuNDk4IDMxMC41MTcgMzguOTYzNiAzMDkuMzM0IDQxLjE2MzVDMzA4LjE1MiA0My4zMTI5IDMwNi4zMzUgNDUuMDQ0NyAzMDQuMTMyIDQ2LjEyMTlMMzEyLjM4NSA2MC43NDE1Wk0yOTUuNjI2IDMwLjYwOTdIMjg5LjUwMVYzOC4yMzhIMjk1LjM1OUMyOTYuNjM3IDM4LjIzOCAyOTcuNjI1IDM3Ljg3OTUgMjk4LjMxOSAzNy4xN0MyOTguOTgzIDM2LjQwOTUgMjk5LjM1NCAzNS40MzcgMjk5LjM2NSAzNC40Mjc1QzI5OS4zNzYgMzMuNDE3OSAyOTkuMDI3IDMyLjQzNzUgMjk4LjM4IDMxLjY2MjRDMjk4LjAyMiAzMS4zMDYgMjk3LjU5NCAzMS4wMjkgMjk3LjEyMiAzMC44NDk2QzI5Ni42NSAzMC42NzAyIDI5Ni4xNDUgMzAuNTkyMyAyOTUuNjQxIDMwLjYyMTFMMjk1LjYyNiAzMC42MDk3WiIgZmlsbD0iIzEyMTIxOSIvPgo8cGF0aCBkPSJNMzE4LjYxOSAyMS4zMDA4SDMyNC41MTFWNTQuOTA1NUgzMzkuNTVWNjAuODM3NEgzMTguNjE5VjIxLjMwMDhaIiBmaWxsPSIjMTIxMjE5Ii8+CjxwYXRoIGQ9Ik0zNjguOTYxIDUyLjM2NDRIMzU0LjEwNUwzNTEuMjY5IDYwLjgzNzRIMzQ0LjIwMUwzNTguMTEyIDIxLjMwMDhIMzY1LjIzNEwzNzkuMDg2IDYwLjgzNzRIMzcxLjc4MkwzNjguOTYxIDUyLjM2NDRaTTM2MS41MDYgMjkuNjU5N0wzNTUuODk1IDQ2LjQzMjZIMzY3LjA3OEwzNjEuNTA2IDI5LjY1OTdaIiBmaWxsPSIjMTIxMjE5Ii8+CjxwYXRoIGQ9Ik0zODMuNzM4IDIxLjMwMDhIMzk3Ljc4MUM0MDYuODg3IDIxLjMwMDggNDEyLjAxOSAyNC45MTU4IDQxMi4wMTkgMzEuNjM0M1YzMy4xMDU1QzQxMi4wMTkgMzYuMjUyNCA0MTAuMzE3IDM4LjUyNiA0MDcuNDM2IDM5LjkzODJDNDExLjY1MyA0MS40MDkzIDQxMy45NzIgNDQuMjI5NyA0MTMuOTcyIDQ4LjQxMTJWNDkuODIzM0M0MTMuOTcyIDU3LjA1MzMgNDA4LjA0OSA2MC44Mzc0IDM5OS42MTUgNjAuODM3NEgzODMuNzM4VjIxLjMwMDhaTTM5MS4xMyAyNy4yMjg3VjM3LjczNTRIMzk3LjQ4N0M0MDIuMTY4IDM3LjczNTQgNDA0LjQ0OSAzNS44NzA4IDQwNC40NDkgMzMuMDQ2NVYzMS44NjY0QzQwNC40NDkgMjguOTI4IDQwMi4xODkgMjcuMjMyNyAzOTcuMzA0IDI3LjIzMjdMMzkxLjEzIDI3LjIyODdaTTM5MS4xMyA0My4yNjk5VjU0LjkwNTVIMzk5LjAxNUM0MDMuOTY0IDU0LjkwNTUgNDA2LjQwNiA1Mi43NjE3IDQwNi40MDYgNDkuNTk1MlY0OC40NjYyQzQwNi40MDYgNDUuMjQ4NSA0MDMuOTY0IDQzLjI2OTkgMzk5LjAxNSA0My4yNjk5SDM5MS4xM1oiIGZpbGw9IiMxMjEyMTkiLz4KPHBhdGggZD0iTTAgMzguNTM0NEwzOC41MzQ0IDBMNDUuNTMzNCA3LjEwOTU4TDE0LjQyNTEgMzguNTM4MkwzMi40Mzk0IDU2LjU3MTVMMTcuNjQwNSA1Ni4yMjA2TDAgMzguNTM0NFoiIGZpbGw9IiM1MEQ4OTAiLz4KPHBhdGggZD0iTTY2LjY2OCA0Mi40NjI5TDI4LjEzMzYgODAuOTk3M0wyMS4xMzA5IDczLjg4NzdMNTIuMjQyOSA0Mi40NTkxTDM0LjIyODcgMjQuNDI1OEw0OS4wMjc2IDI0Ljc3NjdMNjYuNjY4IDQyLjQ2MjlaIiBmaWxsPSIjNTBEODkwIi8+Cjwvc3ZnPgo=" alt="LenderLab">
     <ul>
       <li><a href="#how">How It Works</a></li>
-      <li><a href="#different">Why Different</a></li>
+      <li><a href="#why">Why LenderLab</a></li>
       <li><a href="#serve">Who We Serve</a></li>
       <li><a href="#principles">Principles</a></li>
-      <li><a href="#foundation">Foundation</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="fnote">© LenderLab LLC 2026. All rights reserved.</div>
   </div>
-  <div class="legal">This website is for informational purposes only and does not constitute an offer to sell, or a solicitation of an offer to buy, any securities or other financial products. Any such offer will be made only to eligible persons through definitive documentation. Targeted yields are estimates, are not guaranteed, and may change with market conditions. Deposits with LenderLab LLC are not bank deposits, are not FDIC insured, and may lose value. Redemption timing within 3 business days is a service target and may vary. The loyalty bonus applies to funds held continuously for 12 months or longer, subject to program terms. Past performance does not indicate future results.</div>
+  <div class="legal">LenderLab LLC does not provide banking services. LenderLab is not a bank and is not a virtual asset service provider. LenderLab does not accept bank deposits and does not offer FDIC insured accounts. This website is for informational purposes only and does not constitute an offer to sell, or a solicitation of an offer to buy, any securities or other financial products. Any such offer will be made only to eligible persons through definitive documentation provided by a participating hedge fund. Targeted yields are estimates, are not guaranteed, and may change with market conditions; accounts may lose value. Distribution and redemption terms are set by the participating hedge fund. Past performance does not indicate future results.</div>
 </footer>
 
 <script>
+// entry disclaimer
+(function(){
+  const g=document.getElementById('gate');
+  let ok=false; try{ok=sessionStorage.getItem('llGate')==='1'}catch(e){}
+  if(ok){g.hidden=true;document.body.classList.remove('gated')} else {document.getElementById('gateOk').focus()}
+  document.getElementById('gateOk').addEventListener('click',()=>{try{sessionStorage.setItem('llGate','1')}catch(e){} g.hidden=true;document.body.classList.remove('gated')});
+  document.getElementById('gateNo').addEventListener('click',()=>{location.href='https://www.google.com'});
+})();
+
 // scroll progress + nav state
 const prog = document.getElementById('prog'), nv = document.getElementById('nav');
 addEventListener('scroll', () => {
@@ -498,7 +508,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 document.getElementById('contactForm').addEventListener('submit', e => {
   e.preventDefault();
   const em = encodeURIComponent(document.getElementById('cEmail').value);
-  location.href = `mailto:info@lenderlab.com?subject=High Yield Savings Account Deposit Service inquiry&body=Reply to: ${em}`;
+  location.href = `mailto:info@lenderlab.com?subject=LenderLab inquiry&body=Reply to: ${em}`;
 });
 </script>
 
